@@ -163,9 +163,10 @@ export class TextbackService {
           this.store.removeDeferred(item.eventId);
           this.store.setLastText(item.to, now.getTime());
           changed.push({ ...base, outcome: "sent", reason: "missed call, sent after quiet hours", messageId, sentAt: now.toISOString(), wasDeferred: true });
-        } catch {
+        } catch (err) {
           item.attempts++;
           this.store.persist();
+          console.error(`queued text ${item.eventId} failed (attempt ${item.attempts}): ${(err as Error).message}`);
           continue;
         }
       }
