@@ -32,6 +32,8 @@ export const DEFAULT_CONFIG: Config = {
 
 export function loadConfig(env: Record<string, string | undefined> = process.env): Config {
   const d = DEFAULT_CONFIG;
+  const smsProvider = env.SMS_PROVIDER || d.smsProvider;
+  if (smsProvider !== "mock" && smsProvider !== "http") throw new Error("SMS_PROVIDER must be mock or http");
   const config: Config = {
     port: Number(env.PORT || d.port),
     businessName: env.BUSINESS_NAME || d.businessName,
@@ -42,7 +44,7 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
     cooldownHours: Number(env.COOLDOWN_HOURS || d.cooldownHours),
     webhookSecret: env.WEBHOOK_SECRET || "",
     stateFile: env.STATE_FILE || "",
-    smsProvider: env.SMS_PROVIDER === "http" ? "http" : "mock",
+    smsProvider,
     smsApiUrl: env.SMS_API_URL || "",
     smsApiKey: env.SMS_API_KEY || "",
   };
